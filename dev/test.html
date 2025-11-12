@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Quest Log Dev Tests</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      margin: 24px;
+      background: #f5f0df;
+    }
+    pre {
+      background: #fff;
+      border-radius: 8px;
+      padding: 12px;
+      border: 1px solid #d4c9a1;
+      overflow-x: auto;
+    }
+    .pass {
+      color: #256029;
+    }
+    .fail {
+      color: #8a1f1f;
+    }
+  </style>
+</head>
+<body>
+  <h1>Dev Helper</h1>
+  <p>Inline checks for CSV parsing and escaping helpers. Open the console for details.</p>
+  <div id="results"></div>
+
+  <script type="module">
+    import { parseCsv, stringifyCsv } from "../public/js/csv.js";
+
+    const results = [];
+
+    function assert(condition, message) {
+      if (condition) {
+        results.push({ ok: true, message });
+      } else {
+        results.push({ ok: false, message });
+      }
+    }
+
+    const sampleCsv = `date,task,notes
+2025-11-12,"Prep ""deck"" review","Line one
+Line two",`;
+
+    const parsed = parseCsv(sampleCsv);
+    assert(parsed.rows.length === 1, "CSV parser yields one row");
+    assert(parsed.rows[0].notes.includes("Line two"), "CSV parser keeps newline within fields");
+    assert(parsed.rows[0].task === 'Prep "deck" review', "CSV parser unescapes double quotes");
+
+    const reCsv = stringifyCsv(parsed.rows, { headers: parsed.headers });
+    assert(reCsv.includes('""deck""'), "CSV stringify re-escapes quotes");
+
+    const controlChars = parseCsv("task\nHello\u0000World");
+    assert(controlChars.rows[0].task === "HelloWorld", "Control characters are stripped");
+
+    const container = document.getElementById("results");
+    const fragment = document.createDocumentFragment();
+    results.forEach((result) => {
+      const item = document.createElement("div");
+      item.className = result.ok ? "pass" : "fail";
+      item.textContent = `${result.ok ? "PASS" : "FAIL"} ${result.message}`;
+      fragment.appendChild(item);
+    });
+    container.appendChild(fragment);
+
+    console.table(results);
+    console.log("Stringified output example:", reCsv);
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>T&H Quest Log</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body class="theme-light">
+  <noscript>
+    <div class="noscript-banner" role="alert">
+      JavaScript is required for editing quests. You can still view the starter list in read-only mode.
+    </div>
+  </noscript>
+
+  <div class="app">
+    <header class="app-header">
+      <div class="crest" aria-hidden="true">
+        <img src="./assets/crest.svg" alt="" width="64" height="64">
+      </div>
+      <div class="title-block">
+        <h1>T&H Quest Log</h1>
+        <p class="subtitle">Iowa Angel Investor Summit prep</p>
+      </div>
+      <button id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="globalActions">
+        <span class="sr-only">Toggle menu</span>
+        ☰
+      </button>
+      <nav id="globalActions" class="global-actions" aria-label="Global actions">
+        <button type="button" id="btnAddQuest">Add Quest</button>
+        <button type="button" id="btnImport">Import</button>
+        <button type="button" id="btnExport">Export</button>
+        <button type="button" id="btnSettings">Settings</button>
+      </nav>
+    </header>
+
+    <main class="app-main">
+      <section class="toolbar" aria-label="Quest filters">
+        <div class="filter-group">
+          <label for="filterStatus">Status</label>
+          <select id="filterStatus">
+            <option value="all">All</option>
+            <option value="To Do">To Do</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Done">Done</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filterCategory">Category</label>
+          <div class="filter-stack">
+            <select id="filterCategory">
+              <option value="all">All</option>
+            </select>
+            <div class="filter-actions">
+              <button type="button" id="btnAddCategory" class="secondary">Add</button>
+              <button type="button" id="btnCategoryManager" class="secondary">Manage</button>
+            </div>
+          </div>
+        </div>
+        <div class="filter-group search-group">
+          <label for="searchBox">Search</label>
+          <input id="searchBox" type="search" placeholder="Search quests or tasks" autocomplete="off">
+          <span class="kbd-hint">/</span>
+        </div>
+        <button type="button" id="btnQuickAdd" class="secondary">Quick Add</button>
+      </section>
+
+      <section class="progress" aria-label="Progress">
+        <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="progress-fill" id="progressFill"></div>
+          <span id="progressPct">0%</span>
+        </div>
+        <dl class="progress-stats" id="progressStats"></dl>
+      </section>
+
+      <section class="quest-list-container" aria-live="polite">
+        <ul id="questList" class="quest-list" role="list"></ul>
+        <p id="emptyState" class="empty-state" hidden>No quests match these filters.</p>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <small>Data saves locally in your browser. Future cloud sync will be optional.</small>
+    </footer>
+  </div>
+
+  <div id="dialogLayer" class="dialog-layer" aria-live="assertive"></div>
+  <div id="toastLayer" class="toast-layer" aria-live="polite" aria-atomic="true"></div>
+  <input id="fileInput" type="file" accept=".csv,.json" hidden>
+
+  <script type="module">
+    import { initApp } from './js/ui.js';
+    import { createApp } from './js/app.js';
+
+    const app = createApp();
+    initApp(app);
+  </script>
+</body>
+</html>
+
